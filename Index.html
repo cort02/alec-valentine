@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alec 💘</title>
+<style>
+body{
+margin:0;
+font-family: system-ui, -apple-system, BlinkMacSystemFont;
+background: linear-gradient(135deg,#ff1f6a,#ff6fa1,#ff9fc3);
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+overflow:hidden;
+color:#fff;
+}
+
+.card{
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(12px);
+border-radius:30px;
+padding:40px 30px;
+text-align:center;
+box-shadow:0 30px 80px rgba(0,0,0,.25);
+max-width:380px;
+}
+
+h1{
+font-size:34px;
+margin-bottom:10px;
+}
+
+p{
+font-size:17px;
+margin-bottom:25px;
+}
+
+.buttons{
+position:relative;
+height:120px;
+}
+
+button{
+border:none;
+border-radius:999px;
+padding:14px 26px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+position:absolute;
+}
+
+#yes{
+background:#fff;
+color:#ff1f6a;
+left:50%;
+transform:translateX(-50%);
+top:0;
+box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+#no{
+background:transparent;
+border:2px solid #fff;
+color:#fff;
+top:60px;
+left:50%;
+transform:translateX(-50%);
+}
+
+#overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(8px);
+align-items:center;
+justify-content:center;
+}
+
+#overlay .card{
+background:white;
+color:#ff1f6a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Alec… 😏</h1>
+<p>
+Be honest.<br>
+You already know the answer.<br><br>
+Will you be <strong>my Valentine</strong>? 💋
+</p>
+
+<div class="buttons">
+<button id="yes">Yes 😈</button>
+<button id="no">No 😌</button>
+</div>
+</div>
+
+<div id="overlay">
+<div class="card">
+<h1>Good choice 🔥</h1>
+<p>
+Congratulations.<br>
+You’re officially mine this Valentine’s Day.<br><br>
+I’ll handle the rest 😘
+</p>
+<button onclick="location.reload()">Replay 😏</button>
+</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const overlay = document.getElementById("overlay");
+
+const phrases = [
+"Nope 😌",
+"Try again 😘",
+"Not convincing",
+"You’re flirting now",
+"Be serious 😏"
+];
+
+let clicks = 0;
+
+noBtn.addEventListener("click", ()=>{
+clicks++;
+noBtn.textContent = phrases[Math.min(clicks, phrases.length-1)];
+const x = Math.random()*200 - 100;
+const y = Math.random()*80;
+noBtn.style.transform = `translate(${x}px, ${y}px)`;
+yesBtn.style.transform = `scale(${1 + clicks*0.08})`;
+});
+
+yesBtn.addEventListener("click", ()=>{
+overlay.style.display="flex";
+});
+</script>
+
+</body>
+</html>p
